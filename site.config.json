@@ -1,0 +1,13 @@
+{
+  "title": "Sayonara Sale",
+  "intro": "After just over a year in Eindhoven I'm heading home to Japan, just in time for the cherry blossoms, and my things need new homes. Have a look, and send me an email if something catches your eye.",
+  "email": "sayonara@karubits.com",
+  "leaving": "the end of February 2027",
+  "url": "https://sayonara.karubits.com",
+  "pickup": {
+    "area": "Eindhoven",
+    "lat": 51.42212,
+    "lng": 5.45725,
+    "radiusMeters": 90
+  }
+}
