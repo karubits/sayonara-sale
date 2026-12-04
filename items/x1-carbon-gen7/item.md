@@ -1,6 +1,6 @@
 ---
 title: ThinkPad X1 Carbon 7th Gen (i7, 16 GB, 512 GB)
-# price:               # not set yet: shows as "Make an offer"
+price: 280
 # new_price:
 # purchased:
 available: now

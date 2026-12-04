@@ -1,6 +1,6 @@
 ---
 title: ThinkPad X1 Carbon Gen 9 (i7, 16 GB, 1 TB)
-# price:               # not set yet: shows as "Make an offer"
+price: 380
 # new_price:
 purchased: 2022
 available: now

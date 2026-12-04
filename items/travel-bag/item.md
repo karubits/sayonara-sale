@@ -2,7 +2,7 @@
 title: tomtoc 40L travel backpack (carry-on)
 price: 30
 # new_price:
-# purchased:
+purchased: 2025
 available: now
 status: available
 category: Bags
@@ -14,6 +14,8 @@ tomtoc 40 litre travel backpack in black, sized as cabin luggage.
 - Padded back panel and shoulder straps
 - Compression straps with buckles
 
-Only used a few times. One flaw: the tomtoc logo badge on the front has fallen off (see the close-up photo). Apart from that it is in great shape.
+Only one year old and used for just a few small trips, with no issues. One flaw: the tomtoc logo badge on the front has fallen off (see the close-up photo). Apart from that it is in great shape.
+
+Nomads Nation reviewed this bag on YouTube: [Tomtoc Navigator-T66 Travel 40L review](https://www.youtube.com/watch?v=Iv2xrtyzBPM).
 
 Comes in its original box and packaging.
