@@ -125,7 +125,7 @@ async function loadItem(slug, config) {
   const status = String(data.status ?? 'available').toLowerCase();
   if (!(status in STATUS_ORDER)) throw new Error(`items/${slug}/item.md: "status" must be available, reserved, sold or hidden`);
   // hidden = unlisted: left off the main page, but published at its own address (/<folder-name>).
-  const unlisted = status === 'hidden';
+  const unlisted = status === 'hidden' || data.unlisted === true; // "unlisted: true" keeps a reserved/sold banner
 
   const outDir = path.join(DIST, 'items', slug);
 
@@ -205,7 +205,7 @@ async function loadItem(slug, config) {
       status === 'reserved' ? { text: 'Reserved, awaiting pickup', now: false }
       : status === 'sold' ? { text: 'Sold', now: false }
       : formatAvailability(data.available, slug),
-    status: unlisted ? 'available' : status,
+    status: status === 'hidden' ? 'available' : status,
     unlisted,
     category: data.category ? String(data.category) : 'Other',
     description: marked.parse(content.trim()),

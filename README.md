@@ -49,6 +49,9 @@ Description in **markdown**.
   and files **are** published. For a draft nobody should see, start the folder
   name with `_` instead (and remember the repository itself is public).
 
+To unlist an item that is reserved or sold and keep its banner, leave `status`
+as it is and add `unlisted: true`.
+
 `available` also accepts any free text, e.g. `available: After Feb 10, evenings only`.
 
 Folders starting with `_` are skipped, which is handy for drafts.

@@ -5,6 +5,7 @@ price: 140
 purchased: 2019
 available: now
 status: reserved
+unlisted: true
 category: Computers
 attachments:
   261123-1141-hardware-PF26AX8M.html: Hardware report (Nov 2026)
