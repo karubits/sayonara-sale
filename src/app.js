@@ -141,7 +141,8 @@
   dialog.addEventListener('close', () => {
     video.pause();
     current = null;
-    history.replaceState(null, '', location.pathname + location.search);
+    // back to the main page's address (item pages live one folder down)
+    history.replaceState(null, '', new URL('.', document.baseURI).pathname);
   });
   dialog.querySelector('.prev').addEventListener('click', () => show(index - 1));
   dialog.querySelector('.next').addEventListener('click', () => show(index + 1));
@@ -181,6 +182,8 @@
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  // Item pages (/item-slug) open their item straight away
+  if (data.open && !dialog.open) open(data.open, false);
 
   // ---- Approximate pickup map ----
   const mapEl = $('map');

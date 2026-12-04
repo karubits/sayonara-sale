@@ -6,7 +6,7 @@ Static moving-sale site, built by `build.mjs` and deployed to GitHub Pages
 ## Add an item
 
 Create a folder in `items/` (lowercase letters, numbers and dashes; it becomes the
-item's link, e.g. `/#desk-lamp`):
+item's address, e.g. `sayonara.karubits.com/desk-lamp`):
 
 ```
 items/desk-lamp/
@@ -44,7 +44,10 @@ Description in **markdown**.
 - `reserved`: stays on the site with a diagonal RESERVED banner, for when a buyer
   has claimed it but collects later
 - `sold`: diagonal SOLD banner, greyed out, moved to the end, email button removed
-- `hidden`: left off the site completely; none of its photos or files are published
+- `hidden`: unlisted. It does not appear on the main page, but anyone you give
+  the address to can see it at `sayonara.karubits.com/<folder-name>`. Its photos
+  and files **are** published. For a draft nobody should see, start the folder
+  name with `_` instead (and remember the repository itself is public).
 
 `available` also accepts any free text, e.g. `available: After Feb 10, evenings only`.
 

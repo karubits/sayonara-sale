@@ -2,5 +2,3 @@ node_modules/
 dist/
 proxmox-jobs.sqlite3*
 items/*/private/
-# hidden draft listing: remove this line to publish it
-items/lenovo-x1-carbon-gen9/

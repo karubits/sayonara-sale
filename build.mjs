@@ -124,7 +124,8 @@ async function loadItem(slug, config) {
   if (!data.title) throw new Error(`items/${slug}/item.md: missing "title"`);
   const status = String(data.status ?? 'available').toLowerCase();
   if (!(status in STATUS_ORDER)) throw new Error(`items/${slug}/item.md: "status" must be available, reserved, sold or hidden`);
-  if (status === 'hidden') return null; // nothing from this folder is published
+  // hidden = unlisted: left off the main page, but published at its own address (/<folder-name>).
+  const unlisted = status === 'hidden';
 
   const outDir = path.join(DIST, 'items', slug);
 
@@ -204,7 +205,8 @@ async function loadItem(slug, config) {
       status === 'reserved' ? { text: 'Reserved, awaiting pickup', now: false }
       : status === 'sold' ? { text: 'Sold', now: false }
       : formatAvailability(data.available, slug),
-    status,
+    status: unlisted ? 'available' : status,
+    unlisted,
     category: data.category ? String(data.category) : 'Other',
     description: marked.parse(content.trim()),
     photos,
@@ -285,13 +287,10 @@ async function main() {
   for (const slug of slugs) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error(`items/${slug}: folder names may only use lowercase letters, numbers and dashes`);
   }
-  const items = [];
-  let hidden = 0;
-  for (const slug of slugs) {
-    const item = await loadItem(slug, config);
-    if (item) items.push(item);
-    else hidden++;
-  }
+  const allItems = [];
+  for (const slug of slugs) allItems.push(await loadItem(slug, config));
+  const items = allItems.filter((i) => !i.unlisted);
+  const hidden = allItems.length - items.length;
   items.sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.slug.localeCompare(b.slug));
 
   const categories = [...new Set(items.map((i) => i.category))].sort();
@@ -314,9 +313,13 @@ async function main() {
     ? changelogEntries.map((e) => `<li><time datetime="${e.iso}">${fmtDate(e.date)}</time><div class="changelog-body">${e.html}</div></li>`).join('\n          ')
     : `<li><div class="changelog-body"><p>No updates yet.</p></div></li>`;
 
-  const data = JSON.stringify({ items, pickup: config.pickup }).replace(/</g, '\\u003c');
+  const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   const vars = {
     title: esc(config.title),
+    pageTitle: esc(config.title),
+    pageUrl: esc(config.url),
+    headExtra: '',
+    data: json({ items, pickup: config.pickup }),
     intro: esc(config.intro),
     email: esc(config.email),
     leaving: esc(config.leaving),
@@ -328,14 +331,38 @@ async function main() {
     updated: fmtDate(toDate(todayIso)),
     updatedIso: todayIso,
     changelog,
-    data,
   };
-  let html = await fs.readFile(r('src', 'template.html'), 'utf8');
-  html = html.replace(/\{\{(\w+)\}\}/g, (m, key) => {
-    if (!(key in vars)) throw new Error(`template.html: unknown placeholder ${m}`);
-    return vars[key];
-  });
-  await fs.writeFile(path.join(DIST, 'index.html'), html);
+  const template = await fs.readFile(r('src', 'template.html'), 'utf8');
+  const render = (v) =>
+    template.replace(/\{\{(\w+)\}\}/g, (m, key) => {
+      if (!(key in v)) throw new Error(`template.html: unknown placeholder ${m}`);
+      return v[key];
+    });
+  await fs.writeFile(path.join(DIST, 'index.html'), render(vars));
+
+  // Every item also gets its own address, /<folder-name>, which opens it straight away.
+  // For hidden items this is the only way in, and search engines are asked not to index it.
+  const reserved = new Set(['assets', 'items']);
+  for (const item of allItems) {
+    if (reserved.has(item.slug)) throw new Error(`items/${item.slug}: this folder name is used by the site itself, please pick another`);
+    const cover = item.photos[0];
+    const head = [
+      '<base href="../">',
+      item.unlisted ? '<meta name="robots" content="noindex">' : '',
+      cover ? `<meta property="og:image" content="${esc(`${config.url}/${cover.full}`)}">` : '',
+    ].filter(Boolean).join('\n  ');
+    await fs.mkdir(path.join(DIST, item.slug), { recursive: true });
+    await fs.writeFile(
+      path.join(DIST, item.slug, 'index.html'),
+      render({
+        ...vars,
+        pageTitle: esc(item.title),
+        pageUrl: esc(`${config.url}/${item.slug}`),
+        headExtra: head,
+        data: json({ items: item.unlisted ? [...items, item] : items, pickup: config.pickup, open: item.slug }),
+      }),
+    );
+  }
 
   for (const f of ['styles.css', 'app.js', 'sakura.js', 'scene-day.webp', 'scene-night.webp']) await fs.copyFile(r('src', f), path.join(DIST, 'assets', f));
   await fs.copyFile(r('node_modules', 'leaflet', 'dist', 'leaflet.js'), path.join(DIST, 'assets', 'leaflet.js'));
@@ -344,7 +371,7 @@ async function main() {
   await fs.copyFile(r('CNAME'), path.join(DIST, 'CNAME'));
   await fs.writeFile(path.join(DIST, '.nojekyll'), '');
 
-  console.log(`Built ${items.length} item${items.length === 1 ? '' : 's'} into dist/${hidden ? ` (${hidden} hidden)` : ''}`);
+  console.log(`Built ${items.length} item${items.length === 1 ? '' : 's'} into dist/${hidden ? ` (${hidden} hidden: reachable only at their own address)` : ''}`);
 }
 
 main().catch((err) => {

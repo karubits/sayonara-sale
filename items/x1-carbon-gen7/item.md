@@ -1,0 +1,28 @@
+---
+title: ThinkPad X1 Carbon 7th Gen (i7, 16 GB, 512 GB)
+# price:               # not set yet: shows as "Make an offer"
+# new_price:
+# purchased:
+available: now
+status: hidden
+category: Computers
+attachments:
+  SystemInformation.txt: Lenovo diagnostics system information (Dec 2026)
+---
+14" Lenovo ThinkPad X1 Carbon 7th Gen in good working order, with a newer battery.
+
+- Intel Core i7-8565U (4 cores, 8 threads, up to 4.6 GHz)
+- 16 GB memory (soldered)
+- 512 GB SK hynix NVMe SSD
+- 14" Full HD (1920 × 1080) display, non-touch
+- Intel UHD Graphics 620
+- Battery at 81% health, 203 cycles (41.2 of 51.0 Wh). The battery was made in October 2024, so it is much newer than the laptop.
+- Backlit keyboard, fingerprint reader, webcam, Wi-Fi 5, Bluetooth
+- 2 × Thunderbolt 3 (USB-C), 2 × USB-A, HDMI, headphone jack
+- Windows 11 Pro, activated
+
+**Ready to use.** The laptop has a fresh installation of Windows 11 Pro, activated, with all drivers and firmware up to date. It is set up with a local account: user `Home`, password `password`.
+
+**Included:** the laptop and a Lenovo USB-C charger.
+
+Full details are in the attached Lenovo diagnostics report.
