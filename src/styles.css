@@ -256,12 +256,12 @@ a { color: var(--pink-deep); }
 }
 .whats-new-updated { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.9rem; font-weight: 500; }
 .changelog { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.changelog li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 16px; }
+.changelog > li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 16px; }
 .changelog time { font-weight: 700; white-space: nowrap; }
 .changelog-body > :first-child { margin-top: 0; }
 .changelog-body > :last-child { margin-bottom: 0; }
 .changelog-body ul { margin: 0; padding-left: 1.2em; }
-@media (max-width: 560px) { .changelog li { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 560px) { .changelog > li { grid-template-columns: 1fr; gap: 4px; } }
 
 footer { text-align: center; padding: 48px 16px 56px; color: var(--ink-soft); font-family: var(--display); }
 
